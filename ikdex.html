@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سعد الأبيض | مطور فرونت إند</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ==========================================
+           1. التنسيقات العامة والألوان العصرية (CSS)
+           ========================================== */
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: rgba(30, 41, 59, 0.7);
+            --primary: #6366f1;
+            --primary-hover: #4f46e5;
+            --accent: #06b6d4;
+            --text-color: #f8fafc;
+            --text-muted: #94a3b8;
+            --border-color: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Tajawal', sans-serif;
+            transition: all 0.3s ease;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+        }
+
+        /* ==========================================
+           2. الهيدر وشريط التنقل (Header & Nav)
+           ========================================== */
+        header {
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid var(--border-color);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 900;
+            background: linear-gradient(45deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 1rem;
+        }
+
+        nav a {
+            color: var(--text-muted);
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        nav a:hover, nav a.active {
+            color: var(--text-color);
+            background: var(--primary);
+        }
+
+        /* ==========================================
+           3. المحتوى العام والتنقل بين الصفحات
+           ========================================== */
+        main {
+            flex: 1;
+            padding: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .page {
+            display: none;
+            animation: fadeIn 0.5s ease-in-out forwards;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ==========================================
+           4. الصفحة الأولى: الملف التعريفي (Home)
+           ========================================== */
+        .hero {
+            text-align: center;
+            padding: 4rem 1rem;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero h1 span {
+            color: var(--accent);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto 2rem auto;
+            line-height: 1.8;
+        }
+
+        .skills {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+
+        .skill-card {
+            background: var(--card-bg);
+            padding: 1rem 2rem;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            font-weight: bold;
+        }
+
+        /* ==========================================
+           5. الصفحة الثانية: المعرض والمشاريع (Portfolio)
+           ========================================== */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+        }
+
+        .card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+
+        .card-content {
+            padding: 1.5rem;
+        }
+
+        .card-content h3 {
+            margin-bottom: 0.5rem;
+        }
+
+        .card-content p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* ==========================================
+           6. الصفحة الثالثة: الخدمات والأسعار (Services)
+           ========================================== */
+        .price-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 2rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .price-card.popular {
+            border-color: var(--accent);
+            box-shadow: 0 0 20px rgba(6, 182, 212, 0.2);
+        }
+
+        .price {
+            font-size: 2.5rem;
+            color: var(--accent);
+            margin: 1rem 0;
+            font-weight: 900;
+        }
+
+        .details-list {
+            list-style: none;
+            margin: 1.5rem 0;
+            color: var(--text-muted);
+            line-height: 2;
+        }
+
+        /* ==========================================
+           7. الصفحة الرابعة: التواصل (Contact)
+           ========================================== */
+        .contact-info {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 16px;
+            border: 1px solid var(--border-color);
+            max-width: 500px;
+            margin: 2rem auto;
+            text-align: center;
+        }
+
+        .info-item {
+            margin: 1.5rem 0;
+            font-size: 1.2rem;
+        }
+
+        .info-item strong {
+            color: var(--accent);
+            display: block;
+            margin-bottom: 0.3rem;
+        }
+
+        /* ==========================================
+           8. الصفحة الخامسة: تسجيل الدخول (Login)
+           ========================================== */
+        .login-form {
+            background: var(--card-bg);
+            padding: 2.5rem;
+            border-radius: 16px;
+            border: 1px solid var(--border-color);
+            max-width: 400px;
+            margin: 2rem auto;
+        }
+
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--text-muted);
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 0.8rem;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            background: rgba(15, 23, 42, 0.5);
+            color: #fff;
+            outline: none;
+        }
+
+        .form-group input:focus {
+            border-color: var(--primary);
+        }
+
+        .btn {
+            width: 100%;
+            padding: 0.8rem;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: var(--primary-hover);
+        }
+
+        /* الفوتر */
+        footer {
+            text-align: center;
+            padding: 1.5rem;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* تجاوب الشاشات الصغرى */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">سعد الأبيض</div>
+        <nav>
+            <ul>
+                <li><a class="nav-link active" onclick="showPage('home', this)">الرئيسية</a></li>
+                <li><a class="nav-link" onclick="showPage('portfolio', this)">المشاريع</a></li>
+                <li><a class="nav-link" onclick="showPage('pricing', this)">الخدمات والأسعار</a></li>
+                <li><a class="nav-link" onclick="showPage('contact', this)">التواصل</a></li>
+                <li><a class="nav-link" onclick="showPage('login', this)">تسجيل الدخول</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="home" class="page active">
+            <div class="hero">
+                <h1>أهلاً بك، أنا <span>سعد الأبيض</span></h1>
+                <p>مطور واجهات ألكترونية (Front-End Developer) متخصص في بناء مواقع حديثة، متجاوبة، وسريعة باستخدام أحدث تقنيات الويب.</p>
+                <div class="skills">
+                    <div class="skill-card">HTML5</div>
+                    <div class="skill-card">CSS3 / Modern UI</div>
+                    <div class="skill-card">JavaScript (ES6+)</div>
+                    <div class="skill-card">Responsive Design</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="portfolio" class="page">
+            <h2 style="text-align: center;">معرض الأعمال والمشاريع</h2>
+            <div class="grid">
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=500&auto=format&fit=crop" alt="مشروع لوحة تحكم">
+                    <div class="card-content">
+                        <h3>تطبيق لوحة تحكم (Dashboard)</h3>
+                        <p>تصميم متجاور وعصري لإدارة البيانات باستخدام HTML/CSS/JS.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=500&auto=format&fit=crop" alt="مشروع متجر">
+                    <div class="card-content">
+                        <h3>واجهة متجر إلكتروني</h3>
+                        <p>تصميم فرونت إند كامل لعرض المنتجات وإضافتها للسلة.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?w=500&auto=format&fit=crop" alt="مشروع موقع شخصي">
+                    <div class="card-content">
+                        <h3>موقع تعريفي جذاب</h3>
+                        <p>واجهة تفاعلية ذات ألوان عصريّة وتأثيرات انسيابية.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="pricing" class="page">
+            <h2 style="text-align: center; margin-bottom: 2rem;">خطط الأسعار والخدمات</h2>
+            <div class="grid">
+                <div class="price-card">
+                    <h3>الموديل: موقع بسيط (Landing Page)</h3>
+                    <div class="price">150 $</div>
+                    <ul class="details-list">
+                        <li><strong>نوع المنتج:</strong> صفحة هبوط شخصية/تجارية</li>
+                        <li><strong>مدة الاستلام:</strong> 3 أيام عمل</li>
+                        <li><strong>المميزات:</strong> تصميم متجاوب + ألوان عصرية</li>
+                    </ul>
+                </div>
+
+                <div class="price-card popular">
+                    <h3>الموديل: موقع متكامل (Multi-Page)</h3>
+                    <div class="price">350 $</div>
+                    <ul class="details-list">
+                        <li><strong>نوع المنتج:</strong> موقع تعريفي متعدد الصفحات</li>
+                        <li><strong>مدة الاستلام:</strong> 7 أيام عمل</li>
+                        <li><strong>المميزات:</strong> تفاعلية كاملة بـ JS + نموذج تواصل</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="page">
+            <h2 style="text-align: center;">معلومات التواصل</h2>
+            <div class="contact-info">
+                <div class="info-item">
+                    <strong>رقم الهاتف / الواتساب:</strong>
+                    <span>01153480865</span>
+                </div>
+                <div class="info-item">
+                    <strong>العنوان:</strong>
+                    <span>دمنهور، مصر</span>
+                </div>
+            </div>
+        </section>
+
+        <section id="login" class="page">
+            <h2 style="text-align: center;">تسجيل الدخول</h2>
+            <div class="login-form">
+                <form id="authForm" onsubmit="handleLogin(event)">
+                    <div class="form-group">
+                        <label for="email">البريد الإلكتروني</label>
+                        <input type="email" id="email" placeholder="example@domain.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">كلمة المرور</label>
+                        <input type="password" id="password" placeholder="••••••••" required>
+                    </div>
+                    <button type="submit" class="btn">دخول</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>جميع الحقوق محفوظة © سعد الأبيض - 2026</p>
+    </footer>
+
+    <script>
+        // دالة التنقل بين الصفحات بدون إعادة تحميل
+        function showPage(pageId, element) {
+            // إخفاء كل الصفحات
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => page.classList.remove('active'));
+
+            // إزالة التحديد عن كل الروابط
+            const links = document.querySelectorAll('.nav-link');
+            links.forEach(link => link.classList.remove('active'));
+
+            // إظهار الصفحة المطلوبة وتحديد الرابط
+            document.getElementById(pageId).classList.add('active');
+            element.classList.add('active');
+        }
+
+        // دالة التعامل مع نموذج تسجيل الدخول
+        function handleLogin(event) {
+            event.preventDefault(); // منع إعادة تحميل الصفحة
+            const email = document.getElementById('email').value;
+            alert(`أهلاً بك! تم تسجيل الدخول بنجاح بحساب: ${email}`);
+            document.getElementById('authForm').reset();
+        }
+    </script>
+</body>
+</html>
